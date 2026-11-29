@@ -6,10 +6,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.PriorityQueue;
 
-import tipoGrafo.AdjListGraph;
-import tipoGrafo.AdjMatrixGraph;
-import tipoGrafo.GraphType;
-
 // algoritmo de caminho mínimo - Dijkstra
 public class Dijkstra {
     private static class No {
@@ -61,30 +57,5 @@ public class Dijkstra {
         }
 
         return dist;
-    }
-
-    public static void main(String[] args){
-        IGraph grafoLA = new AdjListGraph(5, GraphType.DIRECTED);
-        IGraph grafoMA = new AdjMatrixGraph(5, GraphType.DIRECTED);
-
-        int[][] arestas = {
-            {0, 1, 10}, {0, 2, 5},
-            {1, 2, 2},  {1, 3, 1},
-            {2, 1, 3},  {2, 3, 9}, {2, 4, 2},
-            {3, 4, 4},
-            {4, 0, 7},  {4, 3, 6}
-        };
-
-        for (int[] a : arestas) {
-            grafoLA.addEdge(a[0], a[1], a[2]);
-            grafoMA.addEdge(a[0], a[1], a[2]);
-        }
-
-        double[] distLA = Dijkstra.executar(grafoLA, 0);
-        double[] distMA = Dijkstra.executar(grafoMA, 0);
-
-        System.out.println("Esperado: [0.0, 8.0, 5.0, 9.0, 7.0]");
-        System.out.println("LA:       " + Arrays.toString(distLA));
-        System.out.println("MA:       " + Arrays.toString(distMA));
     }
 }
