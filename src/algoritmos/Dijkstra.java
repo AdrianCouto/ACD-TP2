@@ -18,7 +18,7 @@ public class Dijkstra {
         }
     }
 
-    public static double[] executar(IGraph grafo, int fonte) {
+    public static double[] executar(IGraph grafo, int origem) {
         int V = grafo.numVertices();
         double[] dist = new double[V];
         int[] pred = new int[V];
@@ -27,11 +27,11 @@ public class Dijkstra {
         // INICIALIZA-ORIGEM-ÚNICA
         Arrays.fill(dist, Double.POSITIVE_INFINITY);
         Arrays.fill(pred, -1);
-        dist[fonte] = 0.0;
+        dist[origem] = 0.0;
 
         // fila de prioridade mínima por dist
         PriorityQueue<No> fila = new PriorityQueue<>(Comparator.comparingDouble(n -> n.dist));
-        fila.add(new No(fonte, 0.0));
+        fila.add(new No(origem, 0.0));
 
         while (!fila.isEmpty()) {
             No atual = fila.poll();
@@ -43,9 +43,9 @@ public class Dijkstra {
 
             visitado[u] = true;
 
-            for (Edge e : grafo.adj(u)){
-                int v = e.getV().getId();
-                double w = e.getWeight();
+            for (Edge a : grafo.adj(u)){
+                int v = a.getV().getId();
+                double w = a.getWeight();
 
                 if(!visitado[v] && dist[u]+w<dist[v]){
                     dist[v] = dist[u]+w;
