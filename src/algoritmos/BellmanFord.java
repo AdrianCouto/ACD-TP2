@@ -1,10 +1,10 @@
 package algoritmos;
-
 import tipoGrafo.AdjListGraph;
 import tipoGrafo.AdjMatrixGraph;
 import tipoGrafo.Edge;
 import tipoGrafo.GraphType;
 import tipoGrafo.IGraph;
+
 import java.util.Arrays;
 
 public class BellmanFord {
