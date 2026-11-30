@@ -2,6 +2,7 @@ import algoritmos.Dijkstra;
 import algoritmos.BellmanFord;
 import tipoGrafo.IGraph;
 
+import java.util.Locale;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -35,7 +36,7 @@ public class Benchmark {
         System.out.println("Iniciando benchmark com  " + arquivosGr.length + " grafos.\n");
 
         try(PrintWriter writerMedias = new PrintWriter(new FileWriter(ARQ_MEDIAS))){
-            writerMedias.println("Grafo,Vertices,Arestas,Algoritmo,Representacao,Media(ns)");
+            writerMedias.println("Grafo,Vertices,Arestas,Densidade,Algoritmo,Representacao,Media(ns)");
             for(File arq : arquivosGr){
                 String nomeGrafo = arq.getName().replace(".gr", "");
                 
@@ -74,8 +75,11 @@ public class Benchmark {
         aquecer(algoritmo, grafo);
         
         try(PrintWriter writer = new PrintWriter(new FileWriter(fileBruto))){
-            writer.println("Grafo,Vertices,Arestas,Algoritmo,Representacao,Repeticao,Tempo(ns)");
+            writer.println("Grafo,Vertices,Arestas,Densidade,Algoritmo,Representacao,Repeticao,Tempo(ns)");
             long tempoMedia = 0;
+            int V = grafo.numVertices();
+            int A = grafo.numEdges();
+            double densidade = (double) A/(V*(V-1)); 
 
             for(int i=0; i<REPETICOES; i++){
                 System.out.printf("\rExecutando: %-11s | Representação: %s | %-20s | Repetição: %d/%d ", algoritmo, tipoRep, nomeGrafo, i+1, REPETICOES);
@@ -87,13 +91,13 @@ public class Benchmark {
                 long tempoExec = fim-inicio;
                 tempoMedia += tempoExec;
 
-                writer.printf("%s,%d,%d,%s,%s,%d,%d%n", nomeGrafo, grafo.numVertices(), grafo.numEdges(), algoritmo, tipoRep, i+1, tempoExec);
+                writer.printf(Locale.US, "%s,%d,%d,%.2f,%s,%s,%d,%d%n", nomeGrafo, V, A, densidade, algoritmo, tipoRep, i+1, tempoExec);
                 writer.flush();
             }
 
             long mediaNS = tempoMedia/REPETICOES;
 
-            writerMedias.printf("%s,%d,%d,%s,%s,%d%n", nomeGrafo, grafo.numVertices(), grafo.numEdges(), algoritmo, tipoRep, mediaNS);
+            writerMedias.printf(Locale.US, "%s,%d,%d,%.2f,%s,%s,%d%n", nomeGrafo, V, A, densidade, algoritmo, tipoRep, mediaNS);
             writerMedias.flush();
             
             System.out.printf("[ OK ] %s (%s) em %s -> Média: %.2f ms%n", algoritmo, tipoRep, nomeGrafo, (tempoMedia/REPETICOES)/1_000_000.0);
