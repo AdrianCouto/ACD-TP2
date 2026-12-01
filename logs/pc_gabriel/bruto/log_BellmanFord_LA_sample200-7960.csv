@@ -1,0 +1,11 @@
+Grafo,Vertices,Arestas,Densidade,Algoritmo,Representacao,Repeticao,Tempo(ns)
+sample200-7960,200,7960,0.20,BellmanFord,LA,1,9782834
+sample200-7960,200,7960,0.20,BellmanFord,LA,2,9169300
+sample200-7960,200,7960,0.20,BellmanFord,LA,3,9795558
+sample200-7960,200,7960,0.20,BellmanFord,LA,4,9410081
+sample200-7960,200,7960,0.20,BellmanFord,LA,5,10594092
+sample200-7960,200,7960,0.20,BellmanFord,LA,6,10343433
+sample200-7960,200,7960,0.20,BellmanFord,LA,7,10261131
+sample200-7960,200,7960,0.20,BellmanFord,LA,8,10990350
+sample200-7960,200,7960,0.20,BellmanFord,LA,9,12131923
+sample200-7960,200,7960,0.20,BellmanFord,LA,10,8876843
