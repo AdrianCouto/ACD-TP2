@@ -96,11 +96,26 @@ public class AdjMatrixGraph implements IGraph {
 
     @Override
     public String toString() {
+        int n = numVertices();
         StringBuilder sb = new StringBuilder();
         sb.append("Matriz de Adjacência (").append(type).append("):\n");
-        for (int i = 0; i < numVertices(); i++) {
-            for (int j = 0; j < numVertices(); j++) {
-                sb.append(matrix[i][j] != null ? String.format("%6.1f ", matrix[i][j].getWeight()) : "   -   ");
+        if (n == 0) {
+            return sb.toString();
+        }
+
+        int largura = Math.max(1, String.valueOf(n - 1).length()) + 1;
+        String fmt = "%" + largura + "d";
+
+        sb.append(" ".repeat(largura + 1));
+        for (int j = 0; j < n; j++) {
+            sb.append(String.format(fmt, j));
+        }
+        sb.append("\n");
+
+        for (int i = 0; i < n; i++) {
+            sb.append(String.format("%" + (largura - 1) + "d |", i));
+            for (int j = 0; j < n; j++) {
+                sb.append(String.format(fmt, matrix[i][j] != null ? 1 : 0));
             }
             sb.append("\n");
         }

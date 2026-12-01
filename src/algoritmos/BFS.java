@@ -1,7 +1,7 @@
 package algoritmos;
 
-import classesUML.Edge;
-import classesUML.IGraph;
+import tipoGrafo.Edge;
+import tipoGrafo.IGraph;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
