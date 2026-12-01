@@ -1,0 +1,11 @@
+Grafo,Vertices,Arestas,Densidade,Algoritmo,Representacao,Repeticao,Tempo(ns)
+sample200-39800,200,39800,1.00,Dijkstra,MA,1,651356
+sample200-39800,200,39800,1.00,Dijkstra,MA,2,820614
+sample200-39800,200,39800,1.00,Dijkstra,MA,3,643605
+sample200-39800,200,39800,1.00,Dijkstra,MA,4,593648
+sample200-39800,200,39800,1.00,Dijkstra,MA,5,575457
+sample200-39800,200,39800,1.00,Dijkstra,MA,6,633529
+sample200-39800,200,39800,1.00,Dijkstra,MA,7,580244
+sample200-39800,200,39800,1.00,Dijkstra,MA,8,581765
+sample200-39800,200,39800,1.00,Dijkstra,MA,9,572273
+sample200-39800,200,39800,1.00,Dijkstra,MA,10,571339
